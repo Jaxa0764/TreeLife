@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TreeLife</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Telegram SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- QR Scanner -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <!-- Particles -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <main id="app">
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <div class="hero">
+                <img src="assets/logo.png" alt="TreeLife Logo">
+                <h1>TreeLife</h1>
+                <p style="color: var(--text-secondary); font-weight: 300;">Smart Tree Information Platform</p>
+            </div>
+
+            <div class="glass-card">
+                <h3 style="color: var(--neon-blue); margin-bottom: 10px;">About TreeLife</h3>
+                <p style="font-size: 14px; line-height: 1.6; color: var(--text-secondary);">
+                    TreeLife is a next-generation ecosystem management system. We use smart QR identification to track and monitor urban greenery, helping to create a sustainable future for our cities.
+                </p>
+            </div>
+
+            <div class="glass-card">
+                <h3 style="color: var(--neon-blue); margin-bottom: 10px;">Our Mission</h3>
+                <p style="font-size: 14px; line-height: 1.6; color: var(--text-secondary);">
+                    To digitize every tree in the city, providing real-time data on environmental health and empowering citizens to care for their local nature.
+                </p>
+            </div>
+
+            <div class="glass-card">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div style="padding: 10px; background: rgba(0, 212, 255, 0.1); border-radius: 12px;">
+                        <i data-lucide="cpu" style="color: var(--neon-blue);"></i>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 2px;">Smart Technology</h4>
+                        <p style="font-size: 12px; color: var(--text-secondary);">AI-driven ecological monitoring</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div style="padding: 10px; background: rgba(0, 212, 255, 0.1); border-radius: 12px;">
+                        <i data-lucide="leaf" style="color: var(--neon-blue);"></i>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 2px;">Environmental Vision</h4>
+                        <p style="font-size: 12px; color: var(--text-secondary);">Building a greener 2026</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="glow-btn" style="width: 100%; margin-top: 10px;">
+                <i data-lucide="users"></i>
+                Join Eco-Community
+            </button>
+            
+            <div style="height: 100px;"></div>
+        </section>
+
+        <!-- Scanner Page -->
+        <section id="scanner-page" class="page">
+            <h2 style="text-align: center; margin-bottom: 30px; font-weight: 800;">Tree Scanner</h2>
+            
+            <div id="reader-container" class="glass-card" style="padding: 10px; position: relative;">
+                <div id="reader"></div>
+                <div class="scanner-frame">
+                    <div class="scanner-line"></div>
+                    <div style="position: absolute; top: -5px; left: -5px; width: 30px; height: 30px; border-top: 3px solid var(--neon-blue); border-left: 3px solid var(--neon-blue);"></div>
+                    <div style="position: absolute; top: -5px; right: -5px; width: 30px; height: 30px; border-top: 3px solid var(--neon-blue); border-right: 3px solid var(--neon-blue);"></div>
+                    <div style="position: absolute; bottom: -5px; left: -5px; width: 30px; height: 30px; border-bottom: 3px solid var(--neon-blue); border-left: 3px solid var(--neon-blue);"></div>
+                    <div style="position: absolute; bottom: -5px; right: -5px; width: 30px; height: 30px; border-bottom: 3px solid var(--neon-blue); border-right: 3px solid var(--neon-blue);"></div>
+                </div>
+            </div>
+
+            <p style="text-align: center; color: var(--text-secondary); margin-top: 20px; font-size: 14px;">
+                Point your camera at a TreeLife QR code
+            </p>
+        </section>
+
+        <!-- Tree Detail Page -->
+        <div id="tree-detail" class="overlay">
+            <button class="close-btn" onclick="closeDetail()"><i data-lucide="x"></i></button>
+            
+            <img src="assets/tree_sample.png" alt="Tree" class="tree-image">
+            
+            <h2 id="tree-name" style="font-size: 28px; margin-bottom: 5px;">Platanus Orientalis</h2>
+            <p id="tree-sci-name" style="color: var(--neon-blue); font-style: italic; margin-bottom: 20px;">Sharq Chinori</p>
+            
+            <div class="stat-grid">
+                <div class="stat-item">
+                    <p class="stat-label">Tree Age</p>
+                    <p class="stat-value" id="tree-age">120 Years</p>
+                </div>
+                <div class="stat-item">
+                    <p class="stat-label">Height</p>
+                    <p class="stat-value" id="tree-height">25 Meters</p>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h3 style="margin-bottom: 10px; font-size: 16px;">Description</h3>
+                <p id="tree-desc" style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;">
+                    This magnificent specimen is a landmark of our local ecosystem. It provides significant shade and carbon sequestration, contributing to the urban microclimate.
+                </p>
+            </div>
+
+            <div class="glass-card">
+                <h3 style="margin-bottom: 10px; font-size: 16px;">Location</h3>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i data-lucide="map-pin" size="16" color="#00d4ff"></i>
+                    <p id="tree-loc" style="font-size: 14px; color: var(--text-secondary);">Amir Temur Square, Tashkent</p>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: 20px; font-size: 12px; color: var(--text-secondary);">
+                <span>QR ID: <span id="tree-qr-id" style="color: white;">TL-4829-X</span></span>
+                <span>Added: <span id="tree-date" style="color: white;">12.04.2026</span></span>
+            </div>
+            
+            <div style="height: 50px;"></div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="showPage('home')">
+            <i data-lucide="home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="showPage('scanner')">
+            <i data-lucide="scan-qr-code"></i>
+            <span>Scanner</span>
+        </div>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
